@@ -7,30 +7,36 @@ const products = [
 ];
 
 export default function ProductsPage() {
+  // In production, go back to root. In dev, go to localhost:7970
+  const isDev = process.env.NODE_ENV === "development";
+  const backUrl = isDev ? "http://localhost:7970" : "/";
+
   return (
     <div className={styles.container}>
       <header className={styles.header}>
         <h1>⚡ Products - Next.js Microfrontend</h1>
         <nav className={styles.nav}>
-          <a href="http://localhost:7970">
-            ← Back to Main SPA (Dev: Port 7970)
+          <a href={backUrl}>
+            ← Back to Main SPA
           </a>
           <a href="/products">Products</a>
         </nav>
-        <div
-          style={{
-            background: "#fff3cd",
-            padding: "0.75rem",
-            marginTop: "1rem",
-            borderRadius: "6px",
-            fontSize: "0.9rem",
-            color: "#856404",
-          }}
-        >
-          🔧 <strong>Dev Mode:</strong> This is running on{" "}
-          <strong>port 3001</strong>. In production, Vercel routes{" "}
-          <code>/products</code> here automatically!
-        </div>
+        {isDev && (
+          <div
+            style={{
+              background: "#fff3cd",
+              padding: "0.75rem",
+              marginTop: "1rem",
+              borderRadius: "6px",
+              fontSize: "0.9rem",
+              color: "#856404",
+            }}
+          >
+            🔧 <strong>Dev Mode:</strong> This is running on{" "}
+            <strong>port 3001</strong>. In production, Vercel routes{" "}
+            <code>/products</code> here automatically!
+          </div>
+        )}
       </header>
 
       <main className={styles.main}>
