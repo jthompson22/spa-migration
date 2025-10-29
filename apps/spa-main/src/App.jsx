@@ -19,7 +19,7 @@ function App() {
 
       <main className="main">
         <div className="hero">
-          <h2>Welcome to the Main SPA</h2>
+          <h2>Welcome to the Main SPA :)</h2>
           <p>
             This is the <strong>default application</strong> built with Vite +
             React
