@@ -1,0 +1,24 @@
+{
+  "name": "spa-migration-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vercel Microfrontends Demo - Monorepo",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:*",
+    "dev:spa": "npm run dev --workspace=spa-main",
+    "dev:nextjs": "npm run dev --workspace=nextjs-products",
+    "build": "npm run build --workspaces",
+    "install:all": "npm install",
+    "clean": "npm run clean --workspaces --if-present && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "npm-run-all": "^4.1.5"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

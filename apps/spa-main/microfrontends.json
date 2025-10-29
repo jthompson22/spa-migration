@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/microfrontends.json",
+  "applications": {
+    "spa-main": {
+      "development": {
+        "fallback": "https://spa-main.vercel.app"
+      }
+    },
+    "nextjs-products": {
+      "routing": [
+        {
+          "group": "products",
+          "paths": ["/products", "/products/:path*"]
+        }
+      ]
+    }
+  }
+}
